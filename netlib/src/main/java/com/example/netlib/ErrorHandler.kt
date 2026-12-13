@@ -1,6 +1,7 @@
 package com.example.netlib
 
 import java.io.IOException
+import java.net.ConnectException
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 
@@ -13,7 +14,7 @@ import java.net.UnknownHostException
 object ErrorHandler {
     fun map(e: Throwable): ApiError = when (e) {
         is ApiError -> e
-        is SocketTimeoutException, is UnknownHostException -> ApiError.NoConnection
+        is SocketTimeoutException, is UnknownHostException, is ConnectException -> ApiError.NoConnection
         is IOException -> ApiError.Unknown(e)
         else -> ApiError.Unknown(e)
     }
