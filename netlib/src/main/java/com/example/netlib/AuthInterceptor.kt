@@ -11,7 +11,7 @@ import okhttp3.Response
 class AuthInterceptor(private val tokenProvider: TokenProvider) : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response {
         val request = tokenProvider.getToken()
-            ?.let { chain.request().newBuilder().header("Authorization", "Bearer $it") }
+            ?.let { chain.request().newBuilder().header("Authorization", "Bearer $it").build() }
             ?: chain.request()
         return chain.proceed(request)
     }
